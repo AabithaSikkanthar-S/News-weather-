@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>Weather Intelligence Report</title>
+  <style>
+    @media only screen and (max-width:600px) {
+      .page-pad { padding: 8px 0 !important; }
+      .main-card { border-radius: 0 !important; }
+      .content-pad { padding-left: 16px !important; padding-right: 16px !important; }
+      .metric-cell { display:block !important; width:auto !important; }
+      .hour-head { display:none !important; }
+      .hour-row { display:block !important; border-bottom:2px solid #DDE9EC !important; padding:5px 0 !important; }
+      .hour-cell { display:block !important; width:auto !important; padding:5px 8px !important; border:0 !important; }
+      .hour-label { display:inline !important; }
+      .hero-temp { font-size:50px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#E5F0F3;font-family:Arial,Helvetica,sans-serif;color:#263746;-webkit-text-size-adjust:100%;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background-color:#E5F0F3;border-collapse:collapse;">
+    <tr><td align="center" class="page-pad" style="padding:24px 10px;">
+      <table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0" class="main-card" style="width:100%;max-width:640px;background-color:#FFFFFF;border:1px solid #DDE9EC;border-radius:16px;border-collapse:separate;border-spacing:0;overflow:hidden;table-layout:fixed;">
+        <tr><td style="height:6px;padding:0;background-color:#5B91A3;font-size:1px;line-height:1px;">&nbsp;</td></tr>
+        <tr><td class="content-pad" style="padding:26px 30px 24px;background-color:#141E2B;color:#FFFFFF;">
+          <div style="font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#D1EAE2;">Weather Intelligence</div>
+          <div style="font-size:28px;line-height:1.25;font-weight:bold;color:#FFFFFF;margin-top:9px;word-wrap:break-word;overflow-wrap:anywhere;">{{title}}</div>
+          <div style="font-size:14px;line-height:1.5;color:#DDE9EC;margin-top:5px;">Your Personal Weather Briefing</div>
+          <div style="font-size:17px;line-height:1.4;font-weight:bold;color:#FFFFFF;margin-top:21px;">{{greeting}}, {{name}}!</div>
+          <div style="font-size:14px;line-height:1.5;color:#DDE9EC;margin-top:6px;word-wrap:break-word;overflow-wrap:anywhere;">{{location}}</div>
+          <div style="font-size:13px;line-height:1.5;color:#B8C8D0;margin-top:3px;">{{date}} &nbsp;·&nbsp; Generated {{generated_at}}</div>
+        </td></tr>
+        <tr><td class="content-pad" style="padding:22px 24px 10px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background-color:#5B91A3;border-radius:14px;border-collapse:separate;border-spacing:0;table-layout:fixed;">
+            <tr><td style="padding:22px 22px 20px;color:#FFFFFF;word-wrap:break-word;overflow-wrap:anywhere;">
+              <div style="font-size:13px;line-height:1.4;font-weight:bold;letter-spacing:.6px;color:#E5F0F3;">{{icon}} &nbsp; CURRENT WEATHER</div>
+              <div class="hero-temp" style="font-size:58px;line-height:1.05;font-weight:bold;color:#FFFFFF;margin-top:10px;">{{temperature}}</div>
+              <div style="font-size:18px;line-height:1.4;font-weight:bold;color:#FFFFFF;margin-top:5px;">{{condition}}</div>
+              <div style="font-size:14px;line-height:1.55;color:#F3FAFB;margin-top:7px;">Feels like {{feels_like}} &nbsp;·&nbsp; Today {{low}} to {{high}}</div>
+              <div style="font-size:14px;line-height:1.65;color:#FFFFFF;margin-top:12px;">{{summary}}</div>
+            </td></tr>
+          </table>
+        </td></tr>
+        <tr><td class="content-pad" style="padding:10px 24px 0;">{{air_quality_card}}</td></tr>
+        <tr><td class="content-pad" style="padding:22px 24px 10px;">
+          <div style="font-size:19px;line-height:1.35;font-weight:bold;color:#141E2B;margin-bottom:8px;">Detailed Weather Metrics</div>
+          <div style="font-size:13px;line-height:1.5;color:#71818D;margin-bottom:9px;">Unavailable measurements are identified explicitly.</div>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;table-layout:fixed;">{{metrics}}</table>
+        </td></tr>
+        <tr><td class="content-pad" style="padding:22px 24px 10px;">
+          <div style="font-size:19px;line-height:1.35;font-weight:bold;color:#141E2B;margin-bottom:5px;">Next 12 Hours Forecast</div>
+          <div style="font-size:13px;line-height:1.5;color:#71818D;margin-bottom:11px;">Hourly forecast from Open-Meteo. Visibility is shown in kilometres.</div>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="hourly-table" style="width:100%;border:1px solid #DDE9EC;border-collapse:collapse;table-layout:fixed;font-size:11px;line-height:1.45;color:#263746;">
+            <thead><tr class="hour-head" style="background-color:#304D63;color:#FFFFFF;">
+              <th align="left" style="padding:8px 5px;font-size:10px;">Time</th><th align="left" style="padding:8px 5px;font-size:10px;">Condition</th><th align="left" style="padding:8px 5px;font-size:10px;">Temp</th><th align="left" style="padding:8px 5px;font-size:10px;">Feels</th><th align="left" style="padding:8px 5px;font-size:10px;">Rain %</th><th align="left" style="padding:8px 5px;font-size:10px;">Rainfall</th><th align="left" style="padding:8px 5px;font-size:10px;">Wind</th><th align="left" style="padding:8px 5px;font-size:10px;">Visibility</th>
+            </tr></thead><tbody>{{hourly_rows}}</tbody>
+          </table>
+        </td></tr>
+        <tr><td class="content-pad" style="padding:22px 24px 10px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background-color:#E5F0F3;border-radius:12px;table-layout:fixed;">
+            <tr><td style="padding:17px 18px;">
+              <div style="font-size:19px;line-height:1.35;font-weight:bold;color:#141E2B;margin-bottom:7px;">AI Weather Intelligence</div>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;table-layout:fixed;">{{analysis_rows}}</table>
+              <div style="font-size:16px;line-height:1.35;font-weight:bold;color:#304D63;margin-top:14px;">Recommendations</div>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;table-layout:fixed;">{{recommendations_rows}}</table>
+              <div style="font-size:16px;line-height:1.35;font-weight:bold;color:#304D63;margin-top:12px;">Precautions</div>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;table-layout:fixed;">{{precautions_rows}}</table>
+              <div style="font-size:12px;line-height:1.5;color:#71818D;margin-top:9px;word-wrap:break-word;overflow-wrap:anywhere;">{{ai_note}}</div>
+            </td></tr>
+          </table>
+        </td></tr>
+        <tr><td class="content-pad" style="padding:22px 24px 8px;">
+          <div style="font-size:19px;line-height:1.35;font-weight:bold;color:#141E2B;margin-bottom:4px;">International News — Top 2</div>
+          <div style="font-size:13px;line-height:1.5;color:#71818D;margin-bottom:8px;">Latest available world headlines</div>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;table-layout:fixed;">{{international_news_rows}}</table>
+        </td></tr>
+        <tr><td class="content-pad" style="padding:18px 24px 8px;">
+          <div style="font-size:19px;line-height:1.35;font-weight:bold;color:#141E2B;margin-bottom:4px;">Indian News — Top 2</div>
+          <div style="font-size:13px;line-height:1.5;color:#71818D;margin-bottom:8px;">Latest available India headlines</div>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;table-layout:fixed;">{{india_news_rows}}</table>
+        </td></tr>
+        <tr><td class="content-pad" style="padding:18px 24px 10px;">
+          <div style="font-size:19px;line-height:1.35;font-weight:bold;color:#141E2B;margin-bottom:8px;">Weather Alerts and Precautions</div>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;table-layout:fixed;">{{alerts}}</table>
+        </td></tr>
+        <tr><td class="content-pad" style="padding:18px 24px 24px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background-color:#D1EAE2;border-radius:12px;table-layout:fixed;">
+            <tr><td style="padding:17px 18px;word-wrap:break-word;overflow-wrap:anywhere;">
+              <div style="font-size:19px;line-height:1.35;font-weight:bold;color:#141E2B;margin-bottom:8px;">Tomorrow's Forecast</div>
+              <div style="font-size:16px;line-height:1.5;font-weight:bold;color:#304D63;">{{tomorrow_condition}}</div>
+              <div style="font-size:14px;line-height:1.6;color:#263746;margin-top:5px;">High {{tomorrow_high}} &nbsp;·&nbsp; Low {{tomorrow_low}} &nbsp;·&nbsp; Rain probability {{tomorrow_rain}} &nbsp;·&nbsp; Max wind {{tomorrow_wind}}</div>
+              <div style="font-size:14px;line-height:1.6;color:#263746;margin-top:8px;">{{tomorrow_summary}}</div>
+            </td></tr>
+          </table>
+        </td></tr>
+        <tr><td class="content-pad" style="padding:18px 30px;background-color:#141E2B;color:#DDE9EC;">
+          <div style="font-size:14px;font-weight:bold;color:#FFFFFF;">AI Weather Intelligence</div>
+          <div style="font-size:12px;line-height:1.6;color:#DDE9EC;margin-top:3px;">Personalized Weather Report &nbsp;·&nbsp; Weather Data Source: Open-Meteo</div>
+          <div style="font-size:12px;line-height:1.5;color:#B8C8D0;margin-top:5px;">Generated {{date}} at {{generated_at}}.</div>
+          <div style="font-size:12px;line-height:1.55;color:#B8C8D0;margin-top:8px;">Weather conditions may change. Follow official local alerts for urgent weather guidance.</div>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
